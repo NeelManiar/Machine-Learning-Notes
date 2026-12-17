@@ -94,22 +94,7 @@ Suppose groups `A` and `B` contain points. Their separation can be defined in se
 
 **Important:** choosing a different linkage can change the cluster hierarchy even when distances between individual points are fixed.
 
-## 5. Dendrograms
 
-A **dendrogram** is a tree diagram showing how groups merge. The merge height indicates dissimilarity under the chosen method, not necessarily physical distance in the original unit.
-
-```text
-Merge level
-     ┌─────────────── all points ────────────────┐
-     │                                            │
-  {1,2,3}                                     {10,11,12}
-  /   |  \                                      /  |   \
-  1   2   3                                     10 11  12
-```
-
-For the simple 1-D dataset, the left and right sets separate naturally under many common linkages. But changing the metric or adding an outlier might change the merge pattern.
-
-**Cutting the tree:** choose a horizontal cut through the dendrogram to obtain a flat set of clusters. A hierarchical tree lets you explore multiple resolutions without rerunning the basic agglomerative construction for each K (although computational costs and implementations vary).
 
 ## 6. K-means versus hierarchical clustering
 
@@ -149,4 +134,3 @@ Suppose each customer has `monthly_visits` and `average_basket_value`. A cluster
 5. No. It measures relative geometric separation, not downstream usefulness or fairness.
 </details>
 
-**Coding extension:** Run [`examples/kmeans_demo.py`](../examples/kmeans_demo.py) and try `k=3` or a bad initial centroid selection.
