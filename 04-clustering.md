@@ -95,8 +95,7 @@ Suppose groups `A` and `B` contain points. Their separation can be defined in se
 **Important:** choosing a different linkage can change the cluster hierarchy even when distances between individual points are fixed.
 
 
-
-## 6. K-means versus hierarchical clustering
+## 5. K-means versus hierarchical clustering
 
 | Question | K-means | Agglomerative hierarchical |
 |---|---|---|
@@ -108,7 +107,7 @@ Suppose groups `A` and `B` contain points. Their separation can be defined in se
 
 Neither is objectively superior without defining the real task and how cluster usefulness will be checked.
 
-## 7. Worked application: grouping customers
+## 6. Worked application: grouping customers
 
 Suppose each customer has `monthly_visits` and `average_basket_value`. A cluster of high-frequency, low-spend customers might suggest one outreach strategy, while low-frequency, high-spend customers suggest another. However:
 
@@ -117,20 +116,5 @@ Suppose each customer has `monthly_visits` and `average_basket_value`. A cluster
 3. A business decision should be evaluated separately—for example, with a properly designed experiment.
 4. Clusters should not be treated as sensitive or fixed labels for individuals.
 
-## 8. Practice questions
 
-1. Run one K-means iteration on points `[0,2,8,10]`, K=2, initialized at 0 and 10.
-2. Why can changing units from metres to millimetres affect clustering when other features remain unchanged?
-3. Which linkage is most prone to joining clusters via a thin chain of intermediate points?
-4. Does K-means objective generally increase or decrease after a valid assignment + mean update?
-5. Can the silhouette score independently tell you whether customer segments are useful for a business decision?
-
-<details><summary>Answer sketches</summary>
-
-1. First group `[0,2]` -> centroid 1; second `[8,10]` -> centroid 9.
-2. The relative numerical contribution to distance changes drastically.
-3. Single linkage.
-4. It cannot increase under the ideal standard updates with the same fixed assignments/Euclidean squared distance; convergence is to a local optimum.
-5. No. It measures relative geometric separation, not downstream usefulness or fairness.
-</details>
 
